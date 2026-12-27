@@ -17,16 +17,13 @@ class ScreenController extends Controller
      */
     public function __invoke(Request $request): View
     {
-        $calls = Ticket::with('clinic')
-            ->today()
-            ->where('status', TicketStatus::Called)
-            ->orderByDesc('last_call_at')
-            ->orderByDesc('id')
-            ->get();
-
         return view('screen', [
-            'latest' => $calls->first(),
-            'calls' => $calls->sortBy('room')->groupBy('clinic_id'),
+            'calls' => Ticket::with('clinic')
+                ->today()
+                ->where('status', TicketStatus::Called)
+                ->orderByDesc('last_call_at')
+                ->orderByDesc('id')
+                ->get(),
             'clinics' => Clinic::orderBy('letter')->get(),
             'qr' => QrCode::svg(PhoneAddress::for($request)),
         ]);

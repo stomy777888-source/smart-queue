@@ -180,7 +180,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ahead { font-size: 1.75rem; font-weight: 600; line-height: 1.4; }
 .time { opacity: .9; }
 
-.cancel { margin-top: 2.5rem; }
+.alert { margin-top: 2rem; padding: .7rem 1.5rem; border: 2px solid #fff; border-radius: 6px; background: none; font-weight: 500; }
+.alert:disabled { border-color: transparent; color: #fff; cursor: default; }
+.cancel { margin-top: 1.5rem; }
 .cancel summary { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; list-style: none; }
 .cancel summary::-webkit-details-marker { display: none; }
 .cancel form { margin-top: 1rem; }
@@ -296,6 +298,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* The newest call. The room is a door that stands on the bottom of the screen. */
 .call { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 3.5em; background: var(--color); color: #fff; }
+.call[hidden] { display: none; }
 .call .names { font-size: 3em; font-weight: 600; }
 .call .names span { margin-inline-start: .3em; font-weight: 400; opacity: .8; }
 .call .number { font-size: 13.5em; line-height: 1; }
@@ -320,6 +323,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .board .line, .board .turn { inset-inline-start: calc(1.4em + (var(--lines) - 1 - var(--line)) * var(--step)); }
 .board .turn { width: calc((var(--line) + 1) * var(--step) + .9em); border-end-start-radius: 1.2em; }
 .board .turn::after { inset-inline-end: -.7em; bottom: calc(var(--thick) / -2 - .7em); width: 1.4em; height: 1.4em; border-width: .32em; }
+
+.tv .sound, .no-voice { position: fixed; inset-block-end: 1.25rem; inset-inline-end: 1.25rem; padding: .7rem 1.4rem; border: 0; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 500; }
+.tv .sound span { margin-inline-start: .5rem; font-weight: 400; opacity: .8; }
 
 .rooms { display: flex; flex-wrap: wrap; gap: .25em .9em; min-height: 1.35em; font-size: 2.3em; font-weight: 700; }
 .rooms span { display: flex; flex: none; align-items: center; gap: .3em; }

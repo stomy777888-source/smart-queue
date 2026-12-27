@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Casts\Translated;
 use App\Enums\TicketStatus;
+use App\Events\ClinicChanged;
 use Database\Factories\ClinicFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,6 +21,12 @@ class Clinic extends Model
     protected function casts(): array
     {
         return ['name' => Translated::class, 'location' => Translated::class, 'is_open' => 'boolean'];
+    }
+
+    protected static function booted(): void
+    {
+        // Opened or closed: the clinics page must know
+        static::updated(fn (Clinic $clinic) => ClinicChanged::announce($clinic->id));
     }
 
     public function tickets(): HasMany

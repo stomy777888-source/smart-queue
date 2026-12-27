@@ -4,11 +4,14 @@ namespace Database\Seeders;
 
 use App\Models\Clinic;
 use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Arr;
 
 class DatabaseSeeder extends Seeder
 {
+    use WithoutModelEvents; // no page is open yet, so there is nobody to tell
+
     /**
      * Four clinics with their employees, and some patients already waiting. Safe to run again.
      */

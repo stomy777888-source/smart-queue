@@ -1,7 +1,10 @@
 @php($clinic = $ticket->clinic)
 
 <x-layout
-    :title="__('ui.ticket_title', ['number' => $ticket->label])"
+    :title="$ticket->isCalled() ? __('ui.your_turn') : __('ui.ticket_title', ['number' => $ticket->label])"
+    :live="$clinic->id"
+    delay="800"
+    script="ticket"
     @class([
         'ticket',
         'called' => $ticket->isCalled(),
@@ -15,7 +18,7 @@
         <x-languages />
     </header>
 
-    <main>
+    <main id="ticket" data-live @if ($ticket->isCalled()) data-call="{{ $ticket->last_call_at->timestamp }}" @endif>
         <p class="where"><strong>{{ $clinic->name }}</strong> {{ $clinic->location }}</p>
         <h1 class="number">{{ $ticket->label }}</h1>
 
@@ -34,6 +37,8 @@
 
             <p class="ahead">{{ trans_choice('ui.ahead', $ahead) }}</p>
             <p class="time">{{ __('ui.taken_at', ['time' => $ticket->created_at->translatedFormat('g:i a')]) }}</p>
+
+            <button class="alert" data-on="{{ __('ui.alert_on') }}">{{ __('ui.alert') }}</button>
 
             <details class="cancel">
                 <summary>{{ __('ui.cancel_question') }}</summary>

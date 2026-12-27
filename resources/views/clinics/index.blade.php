@@ -1,4 +1,4 @@
-<x-layout :title="__('ui.choose_clinic')" class="home" style="--lines: {{ $clinics->count() }}">
+<x-layout :title="__('ui.choose_clinic')" live="all" delay="1500" class="home" style="--lines: {{ $clinics->count() }}">
     <header class="home-head">
         {{-- The coloured lines on a hospital floor: each one leads to a clinic below --}}
         @foreach ($clinics as $line => $clinic)
@@ -17,7 +17,7 @@
     </header>
 
     <main>
-        <ul class="clinics">
+        <ul class="clinics" id="clinics" data-live>
             @foreach ($clinics as $row => $clinic)
                 <li style="--color: {{ $clinic->color }}">
                     @foreach ($clinics->slice($row + 1) as $line => $next)

@@ -1,4 +1,6 @@
-@props(['title'])
+@props(['title', 'live' => null, 'delay' => 0, 'script' => null])
+
+{{-- live: the clinic this page follows, or "all". delay: up to how many milliseconds it may wait before it asks for news. --}}
 
 <!doctype html>
 <html lang="{{ app()->getLocale() }}" dir="{{ __('ui.direction') }}">
@@ -8,9 +10,18 @@
     <title>{{ $title }} | {{ __('ui.hospital') }}</title>
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
-    {{ $head ?? '' }}
+    @if ($live)
+        <meta name="live" content="{{ json_encode(['key' => config('broadcasting.connections.reverb.key')] + config('reverb.browser')) }}">
+        @if (config('broadcasting.default') === 'reverb')
+            <script defer src="{{ asset('js/pusher.min.js') }}"></script>
+        @endif
+        <script type="module" src="{{ asset('js/live.js') }}"></script>
+    @endif
+    @if ($script)
+        <script type="module" src="{{ asset("js/{$script}.js") }}"></script>
+    @endif
 </head>
-<body {{ $attributes }}>
+<body {{ $attributes }} @if ($live) data-clinics="{{ $live }}" data-delay="{{ $delay }}" @endif>
     {{ $slot }}
 </body>
 </html>

@@ -15,7 +15,7 @@ class ScreenTest extends TestCase
     {
         Clinic::factory()->create()->issueTicket();
 
-        $this->get(route('screen'))->assertSee('خذ رقمك من جوالك')->assertSee('Take your number on your phone')->assertDontSee('001');
+        $this->get(route('screen'))->assertSee('خذ رقمك من جوالك')->assertSee('Take your number on your phone')->assertViewHas('calls', fn ($calls) => $calls->isEmpty());
     }
 
     public function test_the_newest_call_is_the_large_one(): void
@@ -30,13 +30,13 @@ class ScreenTest extends TestCase
         $this->travel(1)->minutes();
         $dental->callNext($noura, null);
 
-        $this->get(route('screen'))->assertViewHas('latest', fn ($ticket) => $ticket->label === 'B001' && $ticket->room === 4)->assertSee('Dental');
+        $this->get(route('screen'))->assertViewHas('calls', fn ($calls) => $calls->first()->label === 'B001' && $calls->first()->room === 4)->assertSee('Dental');
 
         // Calling again brings the first patient back to the large place
         $this->travel(1)->minutes();
         $sara->currentTicket->callAgain();
 
-        $this->get(route('screen'))->assertViewHas('latest', fn ($ticket) => $ticket->label === 'A001');
+        $this->get(route('screen'))->assertViewHas('calls', fn ($calls) => $calls->first()->label === 'A001');
     }
 
     public function test_finished_patients_leave_the_screen(): void

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\TicketStatus;
+use App\Events\ClinicChanged;
 use Database\Factories\TicketFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -20,6 +21,12 @@ class Ticket extends Model
     use HasFactory, HasUlids;
 
     protected $attributes = ['status' => TicketStatus::Waiting->value];
+
+    protected static function booted(): void
+    {
+        // A new number, a call, a finished visit: the open pages must know
+        static::saved(fn (Ticket $ticket) => ClinicChanged::announce($ticket->clinic_id));
+    }
 
     protected function casts(): array
     {
@@ -124,6 +131,12 @@ class Ticket extends Model
      */
     public function cancel(): bool
     {
-        return self::whereKey($this->id)->waiting()->update(['status' => TicketStatus::Cancelled]) === 1;
+        $cancelled = self::whereKey($this->id)->waiting()->update(['status' => TicketStatus::Cancelled]) === 1;
+
+        if ($cancelled) {
+            ClinicChanged::announce($this->clinic_id);
+        }
+
+        return $cancelled;
     }
 }

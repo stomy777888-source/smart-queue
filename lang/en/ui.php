@@ -20,6 +20,8 @@ return [
     'ahead' => '{0} You are next|{1} 1 person before you|[2,*] :count people before you',
     'you' => 'You',
     'taken_at' => 'Taken at :time',
+    'alert' => 'Alert me when it is my turn',
+    'alert_on' => 'We will alert you here. Keep this page open.',
     'cancel_question' => 'Don’t need it anymore?',
     'cancel_warning' => 'If you cancel, you lose your place.',
     'cancel' => 'Cancel my number',
@@ -31,6 +33,11 @@ return [
     'no_show_text' => 'Speak to the clinic’s staff, or take a new number.',
     'over_title' => 'This number has ended',
     'over_text' => 'If you still need the clinic, take a new number.',
+
+    // Waiting room screen
+    'announce' => 'Number :letter :number, please go to room :room.',
+    'sound' => 'Turn on the sound',
+    'no_voice' => 'This browser has no Arabic voice. Open this page in Microsoft Edge.',
 
     // Poster
     'poster_title' => 'Take your number on your phone',

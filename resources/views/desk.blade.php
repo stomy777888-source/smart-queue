@@ -1,10 +1,4 @@
-<x-layout :title="$clinic->name" class="desk" style="--color: {{ $clinic->color }}">
-    @if (! $current && $waiting->isEmpty())
-        <x-slot:head>
-            <meta http-equiv="refresh" content="5"> {{-- nothing to do yet: look for a new patient --}}
-        </x-slot:head>
-    @endif
-
+<x-layout :title="$clinic->name" :live="$clinic->id" class="desk" style="--color: {{ $clinic->color }}">
     <header class="desk-head">
         <p><strong>{{ $clinic->name }}</strong> {{ __('staff.room', ['room' => $employee->room]) }}</p>
         <x-languages :only="config('hospital.staff_languages')" />
@@ -15,7 +9,7 @@
         </form>
     </header>
 
-    <main>
+    <main id="desk" data-live>
         <section class="now">
             @if ($current)
                 <h1>{{ __('staff.with_you') }}</h1>

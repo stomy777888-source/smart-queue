@@ -24,7 +24,7 @@ class PhoneAddress
         return str_replace($host, self::onTheNetwork(), $request->root());
     }
 
-    private static function onTheNetwork(): string
+    public static function onTheNetwork(): string
     {
         // This sends nothing. It only makes the system pick the network card it would use.
         $socket = @stream_socket_client('udp://8.8.8.8:53');
