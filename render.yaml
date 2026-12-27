@@ -1,0 +1,10 @@
+# Render reads this file and puts the online demo on a free server.
+# After that, every push to GitHub goes online by itself, once its tests have passed.
+services:
+  - type: web
+    name: smart-queue-sattam
+    runtime: docker
+    plan: free
+    region: frankfurt # the nearest one to Saudi Arabia
+    healthCheckPath: /up
+    autoDeployTrigger: checksPass
