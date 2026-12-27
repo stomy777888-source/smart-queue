@@ -82,6 +82,7 @@ class LanguageTest extends TestCase
 
         foreach (config('hospital.staff_languages') as $language) {
             $this->assertSame($texts(lang_path('ar/staff.php')), $texts(lang_path("$language/staff.php")));
+            $this->assertSame($texts(lang_path('ar/demo.php')), $texts(lang_path("$language/demo.php")));
         }
     }
 }

@@ -4,6 +4,12 @@
 
 A hospital queue without paper. Patients scan a QR code at the entrance, take a number on their phone, and see how many people are ahead of them. There is no app to install, and the system never asks for a name or an ID.
 
+### [Try it online](https://smart-queue-sattam.onrender.com/demo)
+
+The demo is on a free server that sleeps when nobody uses it, so the first page can take about a minute.
+
+![The demo: an employee presses Next, and the waiting room screen and the patient's phone change at the same moment](docs/demo.gif)
+
 Built with PHP, Laravel 13 and MySQL. The pages work in Arabic, English and Urdu.
 
 ![The clinics page in Arabic, a patient's number in English, the clinics page in Urdu, and the poster for the entrance](docs/patient-pages.png)
@@ -12,9 +18,7 @@ The design follows the coloured lines painted on hospital floors: every clinic h
 
 ![An employee's desk, the waiting room screen, and the patient's phone when the number is called](docs/call.png)
 
-> **Work in progress.** Everything below works now. The rest is on the [roadmap](#roadmap).
-
-## What works now
+## What it does
 
 **Patients**
 - Scan the code and press once to take a number. A phone holds one number in each clinic, and numbers start again from 1 every day.
@@ -52,9 +56,12 @@ php artisan start
 
 | Page | What it is |
 |---|---|
+| <http://localhost:8000/demo> | The phone, the employee's page and the TV side by side |
 | <http://localhost:8000/poster> | Scan the code with a phone on the same Wi-Fi |
 | <http://localhost:8000/login> | Employees. On your computer, every demo account has a one-click button |
 | <http://localhost:8000/screen> | The waiting room TV. Open it in Microsoft Edge on Windows, because it has natural Saudi voices |
+
+`php artisan db:seed` starts the made-up morning again, with patients in the rooms and in the queues.
 
 ## Live updates
 
@@ -88,7 +95,7 @@ The voice uses the browser's own speech, so there are no audio files. Browsers s
 - Only rooms that called someone in the last hour count as working.
 - An empty room takes the first person at once.
 
-I played the sixty made-up days again and compared the promise with what happened. For 91% of the patients the difference was 10 minutes or less, and 2% waited over 10 minutes longer than the page said. Real visits are less regular, so a real clinic should measure it again.
+I played the sixty made-up days again and compared the promise with what happened. For 90% of the patients the difference was 10 minutes or less, and 2% waited over 10 minutes longer than the page said. Real visits are less regular, so a real clinic should measure it again.
 
 The code is `expectedWait()` in [`app/Models/Clinic.php`](app/Models/Clinic.php).
 
@@ -103,6 +110,24 @@ The same lock protects the "next" button. In another test, six rooms called 320 
 A double click is a different problem: it would finish a patient who has just come in. So the button sends the number that was on the page, and the app ignores the click if that number has already changed.
 
 The code is in [`app/Models/Clinic.php`](app/Models/Clinic.php).
+
+## The online demo
+
+The demo page shows three real pages in three frames. They share one session, so two requests at the same moment could overwrite each other: the phone would forget its number, or the employee would be signed out. That is why requests from one phone run one after the other (`block` in [`config/session.php`](config/session.php)).
+
+Everything runs in one container, from the [`Dockerfile`](Dockerfile):
+
+- **nginx** is the only door. It sends pages to PHP and `/app/` to Reverb. The address that Reverb uses for sending messages stays closed to visitors.
+- **The database is made with the image**, with its made-up visits inside. A start only adds the days since then, and a new morning.
+- **It fits in a tenth of a processor and 512 MB of memory.** In a test with these limits, it answered 10 seconds after the start and used 180 MB.
+
+[`render.yaml`](render.yaml) tells Render how to run it. After a push, it goes online only if the tests pass.
+
+## Before a real hospital uses it
+
+- The phone's alert works while its page is open. Patients who close it would need an SMS.
+- The database needs its own server, with backups.
+- The expected wait should be measured again with real visits.
 
 ## Adding a language
 
@@ -119,14 +144,6 @@ php artisan test
 ```
 
 The tests use their own database, `smart_queue_test`. GitHub Actions runs them after every push.
-
-## Roadmap
-
-- [x] Patients take a number and see the queue
-- [x] Employees call the next patient, and a screen for the waiting room
-- [x] Live updates, and voice calls in Arabic and English
-- [x] Expected waiting time and statistics
-- [ ] An online demo
 
 ---
 

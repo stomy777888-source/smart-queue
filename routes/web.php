@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ClinicController;
+use App\Http\Controllers\DemoController;
 use App\Http\Controllers\DeskController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LoginController;
@@ -13,10 +14,8 @@ use Illuminate\Support\Facades\Route;
 // What the patient opens from the QR code
 Route::get('/', [ClinicController::class, 'index'])->name('home');
 
-// block(): two quick presses on the same phone run one after the other, so they give one number
 Route::post('/clinics/{clinic}/tickets', [TicketController::class, 'store'])
     ->middleware('throttle:60,1')
-    ->block()
     ->name('tickets.store');
 
 Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
@@ -49,3 +48,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/statistics', StatisticsController::class)->middleware('can:see-statistics')->name('statistics');
 });
+
+// The online demo. Without DEMO=true in .env, these pages do not exist.
+Route::get('/demo', [DemoController::class, 'show'])->name('demo');
+Route::post('/demo', [DemoController::class, 'start'])->middleware('throttle:60,1');
+Route::post('/demo/employee', [DemoController::class, 'employee'])->name('demo.employee');

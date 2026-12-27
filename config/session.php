@@ -38,6 +38,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Session Blocking
+    |--------------------------------------------------------------------------
+    |
+    | Requests from one phone run one after the other. Without this, two quick
+    | presses could take two numbers, and a page that updates itself could
+    | save an old copy of the session over the number just taken.
+    |
+    */
+
+    'block' => true,
+
+    /*
+    |--------------------------------------------------------------------------
     | Session Encryption
     |--------------------------------------------------------------------------
     |

@@ -14,7 +14,7 @@ class SetLanguage
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $languages = $request->is('login', 'desk', 'statistics')
+        $languages = $request->is('login', 'desk', 'statistics', 'demo')
             ? config('hospital.staff_languages')
             : array_keys(config('hospital.languages'));
         $chosen = $request->cookie('language');
