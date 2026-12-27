@@ -4,6 +4,7 @@ return [
 
     'title' => 'Smart Queue for hospitals',
     'text' => 'Press “Next” on the employee’s page, and watch the phone and the screen change with it.',
+    'about' => 'Patients take a number on their phone, employees call them, and every screen changes at the same moment.',
     'author' => 'Made by Sattam Alharbi',
     'code' => 'Project on GitHub',
 

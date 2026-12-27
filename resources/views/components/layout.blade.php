@@ -20,6 +20,7 @@
     @if ($script)
         <script type="module" src="{{ asset("js/{$script}.js") }}"></script>
     @endif
+    {{ $head ?? '' }}
 </head>
 <body {{ $attributes }} @if ($live) data-clinics="{{ $live }}" data-delay="{{ $delay }}" @endif>
     {{ $slot }}

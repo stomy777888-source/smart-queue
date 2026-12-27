@@ -1,4 +1,13 @@
 <x-layout :title="__('demo.title')" script="demo" class="demo-page">
+    <x-slot:head>
+        {{-- The card that LinkedIn and WhatsApp show under the link --}}
+        <meta property="og:title" content="{{ __('demo.title') }}">
+        <meta property="og:description" content="{{ __('demo.about') }}">
+        <meta property="og:image" content="{{ asset('demo-card.png') }}">
+        <meta property="og:url" content="{{ route('demo') }}">
+        <meta name="twitter:card" content="summary_large_image">
+    </x-slot:head>
+
     <header>
         <div>
             <h1>{{ __('demo.title') }}</h1>

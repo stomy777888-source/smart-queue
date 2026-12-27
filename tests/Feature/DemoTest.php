@@ -45,6 +45,7 @@ class DemoTest extends TestCase
 
         $this->get(route('demo'))
             ->assertOk()
+            ->assertSee(asset('demo-card.png')) // the picture under a shared link
             ->assertViewHas('employees', fn ($employees) => $employees->pluck('id')->sort()->values()->all() === [$this->employee->id, $manager->id]);
     }
 
