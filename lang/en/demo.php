@@ -5,7 +5,7 @@ return [
     'title' => 'Smart Queue for hospitals',
     'text' => 'Press “Next” on the employee’s page, and watch the phone and the screen change with it.',
     'author' => 'Made by Sattam Alharbi',
-    'code' => 'Code on GitHub',
+    'code' => 'Project on GitHub',
 
     'phone' => 'The patient’s phone',
     'employee' => 'The employee’s page',

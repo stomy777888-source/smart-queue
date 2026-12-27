@@ -33,15 +33,19 @@ function openDesk() {
   employee.form.submit();
 }
 
-// A frame lights up when its page changes
 for (const frame of [phone, desk, screen]) {
-  frame.addEventListener('load', () => frame.contentDocument.addEventListener('page:changed', () => {
-    const stop = frame.closest('section');
+  frame.addEventListener('load', () => {
+    frame.contentDocument.documentElement.style.scrollbarWidth = 'none'; // Windows draws a thick bar inside the frame
 
-    stop.classList.remove('changed');
-    void stop.offsetWidth; // starts the animation again if it is still running
-    stop.classList.add('changed');
-  }));
+    // A frame lights up when its page changes
+    frame.contentDocument.addEventListener('page:changed', () => {
+      const stop = frame.closest('section');
+
+      stop.classList.remove('changed');
+      void stop.offsetWidth; // starts the animation again if it is still running
+      stop.classList.add('changed');
+    });
+  });
 }
 
 // The TV's own button is too small here, so this one presses it
