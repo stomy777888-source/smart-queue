@@ -6,6 +6,7 @@ use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PosterController;
 use App\Http\Controllers\ScreenController;
+use App\Http\Controllers\StatisticsController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
@@ -36,10 +37,15 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/desk', [DeskController::class, 'show'])->name('desk');
-    Route::post('/desk/next', [DeskController::class, 'next'])->name('desk.next');
-    Route::post('/desk/again', [DeskController::class, 'again'])->name('desk.again');
-    Route::post('/desk/no-show', [DeskController::class, 'noShow'])->name('desk.no-show');
-    Route::post('/desk/toggle', [DeskController::class, 'toggle'])->name('desk.toggle');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::middleware('can:call-patients')->group(function () {
+        Route::get('/desk', [DeskController::class, 'show'])->name('desk');
+        Route::post('/desk/next', [DeskController::class, 'next'])->name('desk.next');
+        Route::post('/desk/again', [DeskController::class, 'again'])->name('desk.again');
+        Route::post('/desk/no-show', [DeskController::class, 'noShow'])->name('desk.no-show');
+        Route::post('/desk/toggle', [DeskController::class, 'toggle'])->name('desk.toggle');
+    });
+
+    Route::get('/statistics', StatisticsController::class)->middleware('can:see-statistics')->name('statistics');
 });

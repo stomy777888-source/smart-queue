@@ -14,7 +14,7 @@ class LoginController extends Controller
     {
         return view('login', [
             // One-click accounts for trying the system. They never appear on a real site.
-            'demo' => app()->isLocal() ? User::with('clinic')->orderBy('email')->get() : collect(),
+            'demo' => config('hospital.demo') ? User::with('clinic')->orderBy('email')->get() : collect(),
         ]);
     }
 
@@ -34,7 +34,7 @@ class LoginController extends Controller
 
         $request->session()->regenerate(); // a new session id, so an old stolen one is useless
 
-        return redirect()->intended(route('desk'));
+        return redirect()->intended($request->user()->homePage());
     }
 
     public function destroy(Request $request): RedirectResponse

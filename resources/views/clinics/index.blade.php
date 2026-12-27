@@ -39,7 +39,12 @@
                                 <small>{{ $clinic->location }}</small>
                                 @if ($clinic->is_open)
                                     <small>{{ trans_choice('ui.waiting', $clinic->waiting_count) }}</small>
-                                    <span class="take">{{ __('ui.take') }}</span>
+                                    <span class="side">
+                                        <span class="take">{{ __('ui.take') }}</span>
+                                        @if (($minutes = $clinic->expectedWait($clinic->waiting_count)) !== null)
+                                            <small>{{ trans_choice('ui.wait', $minutes) }}</small>
+                                        @endif
+                                    </span>
                                 @else
                                     <span class="closed">{{ __('ui.closed') }}</span>
                                 @endif

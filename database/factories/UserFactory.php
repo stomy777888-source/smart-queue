@@ -21,4 +21,9 @@ class UserFactory extends Factory
             'room' => 1,
         ];
     }
+
+    public function manager(): static
+    {
+        return $this->state(['clinic_id' => null, 'room' => null]);
+    }
 }

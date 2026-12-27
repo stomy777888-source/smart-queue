@@ -12,7 +12,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 /**
- * An employee who calls patients to one room of one clinic.
+ * An employee who calls patients to one room of one clinic,
+ * or a manager, who has no clinic and sees the statistics of all of them.
  */
 #[Fillable(['name', 'email', 'password', 'clinic_id', 'room'])]
 #[Hidden(['password', 'remember_token'])]
@@ -24,6 +25,19 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return ['password' => 'hashed'];
+    }
+
+    public function isManager(): bool
+    {
+        return $this->clinic_id === null;
+    }
+
+    /**
+     * The first page after signing in.
+     */
+    public function homePage(): string
+    {
+        return route($this->isManager() ? 'statistics' : 'desk');
     }
 
     public function clinic(): BelongsTo

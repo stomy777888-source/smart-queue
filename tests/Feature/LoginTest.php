@@ -61,13 +61,13 @@ class LoginTest extends TestCase
         }
     }
 
-    public function test_one_click_accounts_appear_on_a_local_computer_only(): void
+    public function test_one_click_accounts_appear_in_demo_mode_only(): void
     {
         $employee = User::factory()->create();
 
         $this->get(route('login'))->assertDontSee($employee->email);
 
-        $this->app['env'] = 'local';
+        config(['hospital.demo' => true]);
         $this->get(route('login'))->assertSee($employee->email);
     }
 }

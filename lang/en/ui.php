@@ -18,6 +18,8 @@ return [
     'all_clinics' => 'All clinics',
     'ticket_title' => 'Your number :number',
     'ahead' => '{0} You are next|{1} 1 person before you|[2,*] :count people before you',
+    'expected' => 'Expected wait: :time',
+    'wait' => '{0} less than 5 minutes|[5,59] about :count minutes|[60,119] more than an hour|[120,*] more than two hours',
     'you' => 'You',
     'taken_at' => 'Taken at :time',
     'alert' => 'Alert me when it is my turn',

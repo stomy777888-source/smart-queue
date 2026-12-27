@@ -36,6 +36,9 @@
             </div>
 
             <p class="ahead">{{ trans_choice('ui.ahead', $ahead) }}</p>
+            @if (($minutes = $clinic->expectedWait($ahead)) !== null)
+                <p class="expected">{{ __('ui.expected', ['time' => trans_choice('ui.wait', $minutes)]) }}</p>
+            @endif
             <p class="time">{{ __('ui.taken_at', ['time' => $ticket->created_at->translatedFormat('g:i a')]) }}</p>
 
             <button class="alert" data-on="{{ __('ui.alert_on') }}">{{ __('ui.alert') }}</button>

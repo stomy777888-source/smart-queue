@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
             'B' => [
                 'name' => ['ar' => 'الأسنان', 'en' => 'Dental', 'ur' => 'دانتوں کا کلینک'],
                 'location' => ['ar' => 'الدور الأول، ممر 2', 'en' => 'Floor 1, hall 2', 'ur' => 'پہلی منزل، راہداری 2'],
-                'color' => '#0b7a6b',
+                'color' => '#007a5c',
                 'staff' => ['نورة'], // one in each room
                 'waiting' => 1,
             ],
@@ -64,5 +64,12 @@ class DatabaseSeeder extends Seeder
                 $clinic->issueTicket();
             }
         }
+
+        User::updateOrCreate(
+            ['email' => 'manager@hospital.test'],
+            ['name' => 'منى', 'password' => 'password', 'clinic_id' => null, 'room' => null],
+        );
+
+        $this->call(HistorySeeder::class);
     }
 }

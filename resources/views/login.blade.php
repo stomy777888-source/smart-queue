@@ -25,11 +25,15 @@
             <section class="demo">
                 <h2>{{ __('staff.demo') }}</h2>
                 @foreach ($demo as $employee)
-                    <form method="post" action="{{ route('login') }}" style="--color: {{ $employee->clinic->color }}">
+                    <form method="post" action="{{ route('login') }}" style="--color: {{ $employee->clinic->color ?? '#16222e' }}">
                         @csrf
                         <input type="hidden" name="email" value="{{ $employee->email }}">
                         <input type="hidden" name="password" value="password">
-                        <button>{{ $employee->clinic->name }} <span>{{ __('staff.room', ['room' => $employee->room]) }}</span></button>
+                        @if ($employee->isManager())
+                            <button>{{ __('staff.manager') }} <span>{{ __('staff.statistics') }}</span></button>
+                        @else
+                            <button>{{ $employee->clinic->name }} <span>{{ __('staff.room', ['room' => $employee->room]) }}</span></button>
+                        @endif
                     </form>
                 @endforeach
             </section>

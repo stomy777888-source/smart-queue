@@ -112,7 +112,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .clinic strong { font-size: 1.35rem; font-weight: 600; line-height: 1.4; }
 .clinic small { grid-column: 1; font-size: .92rem; color: var(--muted); }
 
-.take, .mine, .closed { grid-column: 2; grid-row: 1 / span 3; }
+.side, .mine, .closed { grid-column: 2; grid-row: 1 / span 3; }
+.side { display: grid; justify-items: center; gap: .35rem; }
+.side small { grid-column: auto; font-size: .82rem; }
 .take {
   padding: .6rem 1.15rem;
   border-radius: 6px;
@@ -178,6 +180,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .door circle { fill: #fff; stroke: none; }
 
 .ahead { font-size: 1.75rem; font-weight: 600; line-height: 1.4; }
+.expected { font-size: 1.1rem; font-weight: 500; }
 .time { opacity: .9; }
 
 .alert { margin-top: 2rem; padding: .7rem 1.5rem; border: 2px solid #fff; border-radius: 6px; background: none; font-weight: 500; }
@@ -280,6 +283,69 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .desk main { grid-template-columns: 1fr; }
   .now { min-height: 0; }
 }
+
+
+/* ---------- The manager's statistics ---------- */
+
+.statistics .desk-head { background: var(--ink); }
+.statistics main { max-width: 60rem; margin-inline: auto; padding: 1.5rem; }
+.statistics section { margin-top: 2.75rem; }
+.statistics h2 { font-size: 1.25rem; font-weight: 600; }
+
+.periods { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.periods a { padding: .45rem 1.1rem; border: 1px solid var(--hair); border-radius: 6px; color: inherit; text-decoration: none; }
+.periods a[aria-current] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.periods span { margin-inline-start: auto; color: var(--muted); }
+.nothing { margin-top: 4rem; color: var(--muted); text-align: center; }
+
+.figures { display: flex; flex-wrap: wrap; align-items: end; gap: 1.5rem 5rem; }
+.figures h2 { font-size: 1rem; font-weight: 400; color: var(--muted); }
+.figures b { font-size: 2.6rem; font-weight: 600; line-height: 1.15; }
+.figures .hero b { font-size: 4.5rem; line-height: 1; }
+.figures .hero p { font-size: 1.5rem; font-weight: 500; }
+.figures small { color: var(--muted); font-size: .95rem; }
+
+.crowded p { color: var(--muted); }
+.scroll { overflow-x: auto; margin-top: 1rem; }
+.crowded table { width: 100%; min-width: 36rem; border-spacing: 2px; table-layout: fixed; }
+.crowded th { padding: .25rem 0; color: var(--muted); font-size: .85rem; font-weight: 400; white-space: nowrap; }
+.crowded th[scope=row] { width: 5.5rem; text-align: start; }
+.crowded thead td { width: 5.5rem; }
+.crowded tbody td { position: relative; height: 2.5rem; border-radius: 4px; background: rgb(27 98 181 / calc(.05 + var(--heat) * .95)); text-align: center; font-variant-numeric: tabular-nums; }
+.crowded td span { opacity: 0; font-size: .9rem; }
+.crowded td.dark { color: #fff; }
+.crowded .peak span, .crowded:has(:checked) td span { opacity: 1; }
+.crowded .peak span { font-weight: 700; }
+.crowded tbody td:hover { box-shadow: 0 0 0 2px var(--ink); }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .8rem; color: var(--muted); font-size: .9rem; }
+.key i { width: 8rem; height: .7rem; border-radius: 4px; background: linear-gradient(to left, rgb(27 98 181 / .05), rgb(27 98 181)); }
+[dir=ltr] .key i { transform: scaleX(-1); }
+.key label { margin-inline-start: auto; cursor: pointer; }
+
+/* A small note beside whatever the mouse is on */
+[data-tip]:hover::after { content: attr(data-tip); position: absolute; z-index: 1; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: .35rem .8rem; border-radius: 6px; background: var(--ink); color: #fff; font-size: .9rem; font-style: normal; font-weight: 500; white-space: nowrap; pointer-events: none; }
+
+.waits ul { display: grid; gap: 1.1rem; margin-top: 1.25rem; }
+.waits li { display: flex; align-items: center; }
+.waits span { flex: 0 0 8rem; }
+.waits i { position: relative; flex: 0 0 calc((100% - 17rem) * var(--length)); height: 8px; background: var(--color); }
+.waits i::after { content: ""; position: absolute; inset-block-start: -5px; inset-inline-end: -9px; width: 18px; height: 18px; border: 4px solid var(--color); border-radius: 50%; background: #fff; }
+.waits b { margin-inline-start: 1.4rem; font-weight: 600; white-space: nowrap; }
+@media (max-width: 34rem) { /* on a phone, the name goes above its line */
+  .waits li { flex-wrap: wrap; }
+  .waits span { flex-basis: 100%; }
+  .waits i { flex-basis: calc((100% - 7rem) * var(--length)); }
+}
+
+.whole { display: flex; gap: 2px; height: 28px; margin-top: 1.25rem; }
+.whole i { position: relative; display: flex; align-items: center; min-width: 3px; padding-inline: .6rem; border-radius: 4px; color: #fff; font-style: normal; font-weight: 600; font-size: .9rem; }
+.whole i:empty { padding: 0; }
+.endings ul { display: flex; flex-wrap: wrap; gap: .4rem 2rem; margin-top: .9rem; }
+.endings li::before { content: ""; display: inline-block; width: .8rem; height: .8rem; margin-inline-end: .5rem; border-radius: 3px; background: var(--mark); }
+.endings .done { --mark: #1b62b5; }
+.endings .no_show { --mark: #b4490f; }
+.endings .cancelled { --mark: #5f6f7d; }
+.whole i { background: var(--mark); }
 
 
 /* ---------- The waiting room TV. Everything is in em, so it grows with the screen ---------- */
