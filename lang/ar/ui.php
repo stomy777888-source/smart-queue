@@ -1,0 +1,33 @@
+<?php
+
+// Every text the patient sees. trans_choice() picks the right Arabic plural for a count.
+return [
+
+    // Clinics page
+    'choose_clinic' => 'اختر العيادة وخذ رقمك',
+    'waiting' => '{0} لا يوجد انتظار|{1} شخص واحد ينتظر|{2} شخصان ينتظران|[3,10] :count أشخاص ينتظرون|[11,*] :count شخصًا ينتظرون',
+    'take' => 'خذ رقمًا',
+    'your_number' => 'رقمك',
+    'closed' => 'مغلقة',
+    'closed_notice' => 'عيادة :clinic مغلقة الآن.',
+    'cancelled_notice' => 'أُلغي الرقم :number.',
+
+    // Ticket page
+    'all_clinics' => 'كل العيادات',
+    'ticket_title' => 'رقمك :number',
+    'ahead' => '{0} أنت التالي|{1} قبلك شخص واحد|{2} قبلك شخصان|[3,10] قبلك :count أشخاص|[11,*] قبلك :count شخصًا',
+    'you' => 'أنت',
+    'taken_at' => 'أخذت الرقم الساعة :time',
+    'cancel_question' => 'لم تعد تحتاج الرقم؟',
+    'cancel_warning' => 'إذا ألغيته تفقد دورك.',
+    'cancel' => 'إلغاء الرقم',
+    'over_title' => 'انتهى هذا الرقم',
+    'over_text' => 'إذا كنت تحتاج العيادة، خذ رقمًا جديدًا.',
+
+    // Poster
+    'poster_title' => 'خذ رقمك من جوالك',
+    'poster_steps' => ['امسح الرمز بكاميرا الجوال', 'اختر العيادة', 'اجلس وتابع دورك من جوالك'],
+    'print' => 'طباعة',
+    'same_wifi' => 'للتجربة: وصّل الجوال بنفس شبكة الواي فاي، ثم امسح الرمز.',
+
+];
