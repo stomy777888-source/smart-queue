@@ -23,6 +23,12 @@ return [
     'cancel_question' => 'Don’t need it anymore?',
     'cancel_warning' => 'If you cancel, you lose your place.',
     'cancel' => 'Cancel my number',
+    'your_turn' => 'It’s your turn',
+    'room' => 'Room',
+    'done_title' => 'Your visit is finished',
+    'done_text' => 'We wish you good health.',
+    'no_show_title' => 'We called you, but you did not come',
+    'no_show_text' => 'Speak to the clinic’s staff, or take a new number.',
     'over_title' => 'This number has ended',
     'over_text' => 'If you still need the clinic, take a new number.',
 

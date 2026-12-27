@@ -51,6 +51,11 @@ class LanguageTest extends TestCase
         $this->withUnencryptedCookie('language', 'xx')->get(route('home'))->assertOk()->assertSee('اختر العيادة');
     }
 
+    public function test_the_employees_pages_are_in_arabic_and_english_only(): void
+    {
+        $this->withHeader('Accept-Language', 'ur')->get(route('login'))->assertSee('Staff sign in')->assertDontSee('اردو');
+    }
+
     public function test_a_clinic_without_a_translation_shows_its_arabic_name(): void
     {
         Clinic::factory()->create(['name' => ['ar' => 'القلب']]);
@@ -73,6 +78,10 @@ class LanguageTest extends TestCase
         foreach (array_keys(config('hospital.languages')) as $language) {
             $this->assertSame($texts(lang_path('ar/ui.php')), $texts(lang_path("$language/ui.php")));
             $this->assertSame($texts(lang_path('ar.json')), $texts(lang_path("$language.json")));
+        }
+
+        foreach (config('hospital.staff_languages') as $language) {
+            $this->assertSame($texts(lang_path('ar/staff.php')), $texts(lang_path("$language/staff.php")));
         }
     }
 }

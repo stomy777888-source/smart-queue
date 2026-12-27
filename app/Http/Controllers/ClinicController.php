@@ -21,8 +21,7 @@ class ClinicController extends Controller
         // Numbers this phone already has, so the patient goes back to them instead of taking new ones
         $mine = Ticket::with('clinic')
             ->whereIn('code', $request->session()->get('tickets', []))
-            ->today()
-            ->waiting()
+            ->active()
             ->get()
             ->keyBy('clinic_id');
 

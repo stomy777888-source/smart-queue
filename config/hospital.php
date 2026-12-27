@@ -10,4 +10,7 @@ return [
         'ur' => 'اردو',
     ],
 
+    // The employees' pages are in these only
+    'staff_languages' => ['ar', 'en'],
+
 ];

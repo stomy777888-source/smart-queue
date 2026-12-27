@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // The language is not a secret. Without encryption, the error pages can read it too.
         $middleware->encryptCookies(except: ['language']);
         $middleware->append(SetLanguage::class);
+        $middleware->redirectUsersTo('/desk'); // an employee who is signed in does not see the sign-in page
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -42,8 +42,8 @@ class TicketController extends Controller
      */
     public function destroy(Ticket $ticket): RedirectResponse
     {
-        if ($ticket->isWaiting()) {
-            $ticket->cancel();
+        if (! $ticket->cancel()) {
+            return to_route('tickets.show', $ticket); // called or finished already: show what happened
         }
 
         return to_route('home')->with('notice', __('ui.cancelled_notice', ['number' => $ticket->label]));
@@ -56,8 +56,7 @@ class TicketController extends Controller
     {
         return $clinic->tickets()
             ->where('code', $request->session()->get("tickets.{$clinic->id}"))
-            ->today()
-            ->waiting()
+            ->active()
             ->first();
     }
 }

@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['day', 'number', 'status'])]
+#[Fillable(['day', 'number', 'status', 'called_by', 'room', 'called_at', 'last_call_at', 'finished_at'])]
 class Ticket extends Model
 {
     /** @use HasFactory<TicketFactory> */
@@ -23,7 +23,13 @@ class Ticket extends Model
 
     protected function casts(): array
     {
-        return ['day' => 'date', 'status' => TicketStatus::class];
+        return [
+            'day' => 'date',
+            'status' => TicketStatus::class,
+            'called_at' => 'datetime',
+            'last_call_at' => 'datetime',
+            'finished_at' => 'datetime',
+        ];
     }
 
     /**
@@ -58,6 +64,15 @@ class Ticket extends Model
     }
 
     /**
+     * Still needed today: waiting, or with an employee now.
+     */
+    #[Scope]
+    protected function active(Builder $query): void
+    {
+        $query->today()->whereIn('status', [TicketStatus::Waiting, TicketStatus::Called]);
+    }
+
+    /**
      * The number as the patient sees it: A007
      */
     protected function label(): Attribute
@@ -70,6 +85,11 @@ class Ticket extends Model
         return $this->status === TicketStatus::Waiting && $this->day->isToday();
     }
 
+    public function isCalled(): bool
+    {
+        return $this->status === TicketStatus::Called && $this->day->isToday();
+    }
+
     /**
      * How many patients are before this one.
      */
@@ -78,8 +98,32 @@ class Ticket extends Model
         return $this->clinic->tickets()->today()->waiting()->where('number', '<', $this->number)->count();
     }
 
-    public function cancel(): void
+    public function call(User $employee): void
     {
-        $this->update(['status' => TicketStatus::Cancelled]);
+        $this->update([
+            'status' => TicketStatus::Called,
+            'called_by' => $employee->id,
+            'room' => $employee->room,
+            'called_at' => now(),
+            'last_call_at' => now(),
+        ]);
+    }
+
+    public function callAgain(): void
+    {
+        $this->update(['last_call_at' => now()]);
+    }
+
+    public function finish(TicketStatus $result): void
+    {
+        $this->update(['status' => $result, 'finished_at' => now()]);
+    }
+
+    /**
+     * Give the number back. False when the clinic called it a moment before.
+     */
+    public function cancel(): bool
+    {
+        return self::whereKey($this->id)->waiting()->update(['status' => TicketStatus::Cancelled]) === 1;
     }
 }

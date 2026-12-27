@@ -1,6 +1,15 @@
 @php($clinic = $ticket->clinic)
 
-<x-layout :title="__('ui.ticket_title', ['number' => $ticket->label])" @class(['ticket', 'over' => ! $ticket->isWaiting()]) style="--color: {{ $clinic->color }}">
+<x-layout
+    :title="__('ui.ticket_title', ['number' => $ticket->label])"
+    @class([
+        'ticket',
+        'called' => $ticket->isCalled(),
+        'over' => ! $ticket->isWaiting() && ! $ticket->isCalled(),
+        'done' => $ticket->status === App\Enums\TicketStatus::Done,
+    ])
+    style="--color: {{ $clinic->color }}"
+>
     <header class="ticket-head">
         <a href="{{ route('home') }}">{{ __('ui.all_clinics') }}</a>
         <x-languages />
@@ -35,9 +44,13 @@
                     <button>{{ __('ui.cancel') }}</button>
                 </form>
             </details>
+        @elseif ($ticket->isCalled())
+            <p class="ahead">{{ __('ui.your_turn') }}</p>
+            <p class="go"><span>{{ __('ui.room') }}</span> <b>{{ $ticket->room }}</b></p>
         @else
-            <p class="ahead">{{ __('ui.over_title') }}</p>
-            <p class="time">{{ __('ui.over_text') }}</p>
+            @php($reason = in_array($ticket->status->value, ['done', 'no_show']) ? $ticket->status->value : 'over')
+            <p class="ahead">{{ __("ui.{$reason}_title") }}</p>
+            <p class="time">{{ __("ui.{$reason}_text") }}</p>
             <a class="again" href="{{ route('home') }}">{{ __('ui.take') }}</a>
         @endif
     </main>

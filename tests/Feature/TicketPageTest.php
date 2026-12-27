@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\TicketStatus;
 use App\Models\Clinic;
 use App\Models\Ticket;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -80,6 +81,45 @@ class TicketPageTest extends TestCase
         $this->post(route('tickets.store', $clinic));
 
         $this->assertSame([1, 2], Ticket::orderBy('id')->pluck('number')->all());
+    }
+
+    public function test_the_page_says_where_to_go_when_the_number_is_called(): void
+    {
+        $clinic = Clinic::factory()->create();
+        $ticket = $clinic->issueTicket();
+        $clinic->callNext(User::factory()->for($clinic)->create(['room' => 5]), null);
+
+        $this->get(route('tickets.show', $ticket))->assertSeeInOrder(['حان دورك', 'غرفة', '5']);
+    }
+
+    public function test_a_called_number_cannot_be_cancelled(): void
+    {
+        $clinic = Clinic::factory()->create();
+        $ticket = $clinic->issueTicket();
+        $clinic->callNext(User::factory()->for($clinic)->create(), null);
+
+        $this->delete(route('tickets.destroy', $ticket))->assertRedirect(route('tickets.show', $ticket));
+
+        $this->assertSame(TicketStatus::Called, $ticket->fresh()->status);
+    }
+
+    public function test_a_called_patient_who_scans_again_goes_back_to_the_same_number(): void
+    {
+        $clinic = Clinic::factory()->create();
+        $this->post(route('tickets.store', $clinic));
+        $clinic->callNext(User::factory()->for($clinic)->create(), null);
+
+        $this->post(route('tickets.store', $clinic))->assertRedirect(route('tickets.show', Ticket::sole()));
+        $this->get(route('home'))->assertSee(Ticket::sole()->label);
+    }
+
+    public function test_the_page_says_how_the_visit_ended(): void
+    {
+        $done = Ticket::factory()->create(['status' => TicketStatus::Done]);
+        $noShow = Ticket::factory()->create(['status' => TicketStatus::NoShow]);
+
+        $this->get(route('tickets.show', $done))->assertSee('انتهت زيارتك');
+        $this->get(route('tickets.show', $noShow))->assertSee('نادينا رقمك ولم تحضر');
     }
 
     public function test_yesterdays_number_is_over(): void
