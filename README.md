@@ -18,7 +18,8 @@ The design follows the coloured lines painted on hospital floors: every clinic h
 
 **Patients**
 - Scan the code and press once to take a number. A phone holds one number in each clinic, and numbers start again from 1 every day.
-- See the queue in front of them, cancel if they leave, and see the room when they are called.
+- See the queue in front of them move by itself, and cancel if they leave.
+- See the room the moment they are called. The phone can also ring and vibrate.
 - Read everything in Arabic, English or Urdu. The pages open in the phone's language, and the patient can change it.
 
 **Employees**
@@ -27,7 +28,7 @@ The design follows the coloured lines painted on hospital floors: every clinic h
 - Each employee works in one room of one clinic, and cannot touch another clinic.
 
 **The waiting room**
-- A TV page with the newest call in large, and the numbers in every room beside it.
+- A TV page with the newest call in large, and the numbers in every room beside it. It says every call in Arabic, then in English.
 - An A4 poster with the QR code in all three languages, ready to print.
 
 ## Run it on your computer
@@ -38,16 +39,40 @@ You need PHP 8.3 or newer, Composer and MySQL (XAMPP works).
 git clone https://github.com/stomy777888-source/smart-queue.git
 cd smart-queue
 composer run setup
-php artisan serve --host=0.0.0.0
+php artisan start
 ```
 
-`composer run setup` installs the packages, creates the database and adds four demo clinics with their employees.
+`composer run setup` installs the packages, creates the database and adds four demo clinics with their employees. `php artisan start` runs the site and the live updates together.
 
 | Page | What it is |
 |---|---|
 | <http://localhost:8000/poster> | Scan the code with a phone on the same Wi-Fi |
 | <http://localhost:8000/login> | Employees. On your computer, every demo account has a one-click button |
-| <http://localhost:8000/screen> | The waiting room TV |
+| <http://localhost:8000/screen> | The waiting room TV. Open it in Microsoft Edge on Windows, because it has natural Saudi voices |
+
+## Live updates
+
+```mermaid
+sequenceDiagram
+    participant E as Employee
+    participant L as Laravel
+    participant R as Reverb (WebSocket)
+    participant P as Phones and TV
+    E->>L: Next
+    L->>L: finish one patient and call another
+    L-->>E: the desk with the new patient
+    L->>R: clinic 1 changed
+    R->>P: clinic 1 changed
+    P->>L: send me my page
+    L-->>P: HTML from Blade
+```
+
+- **The message has no patient data.** It says which clinic changed. Each page then asks for itself, so it only gets what it may see.
+- **There is one place for the HTML.** [`live.js`](public/js/live.js) swaps in parts of the same Blade pages, so nothing is written twice in JavaScript.
+- **It works without the live server too.** If Reverb stops, employees keep working, and open pages ask every few seconds until it comes back.
+- **Two calls at the same moment** wait for each other on the TV, so every number is shown and said.
+
+The voice uses the browser's own speech, so there are no audio files. Browsers stay silent until someone presses a button, so the TV has one.
 
 ## Two patients, one moment
 
@@ -81,7 +106,7 @@ The tests use their own database, `smart_queue_test`. GitHub Actions runs them a
 
 - [x] Patients take a number and see the queue
 - [x] Employees call the next patient, and a screen for the waiting room
-- [ ] Live updates and voice calls in Arabic
+- [x] Live updates, and voice calls in Arabic and English
 - [ ] Expected waiting time and statistics
 - [ ] An online demo
 
