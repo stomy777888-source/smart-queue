@@ -174,3 +174,48 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .problem .number { opacity: .55; }
 .problem .again { margin-top: 1.5rem; }
 .over .number { text-decoration: line-through; text-decoration-thickness: .06em; opacity: .55; }
+
+
+/* ---------- Poster: one A4 page ---------- */
+
+.poster { background: var(--floor); }
+.screen-only { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; padding: 1.25rem; }
+.screen-only button { padding: .6rem 1.5rem; border: 0; border-radius: 6px; background: var(--ink); color: #fff; }
+
+.sheet {
+  --step: calc(32mm / var(--lines));
+  --thick: calc(var(--step) * .62);
+  position: relative;
+  overflow: hidden;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto 2rem;
+  padding-block-start: 24mm;
+  padding-inline: 60mm 18mm;
+  background: #fff;
+}
+.bend { /* each line comes down the right side, then leaves under the text */
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: calc(12mm + (var(--lines) - 1 - var(--line)) * var(--step)) 0;
+  height: calc(297mm - 12mm - (var(--lines) - 1 - var(--line)) * var(--step));
+  border: 0 solid var(--color);
+  border-inline-start-width: var(--thick);
+  border-block-end-width: var(--thick);
+  border-end-start-radius: calc(10mm + var(--line) * var(--step) * .6);
+}
+.hospital { font-size: 16pt; color: var(--muted); }
+.sheet h1 { font-size: 44pt; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.qr { width: 112mm; margin-top: 9mm; }
+.qr svg { display: block; width: 100%; height: auto; }
+.url { width: 112mm; margin-top: 3mm; font-size: 13pt; color: var(--muted); text-align: center; }
+.sheet ol { margin-top: 7mm; counter-reset: step; font-size: 17pt; font-weight: 500; line-height: 1.75; }
+.sheet li { counter-increment: step; }
+.sheet li::before { content: counter(step); display: inline-block; width: 1.3em; font-weight: 700; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  .screen-only { display: none; }
+  .poster { background: none; }
+  .sheet { margin: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
