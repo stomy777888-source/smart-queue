@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Enums\TicketStatus;
 use App\Models\Clinic;
-use App\Models\Ticket;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
@@ -13,11 +12,14 @@ use Illuminate\Support\Str;
 
 /**
  * Sixty made-up days, so the statistics and the expected wait have something to show.
+ * And a morning that is still going on, with patients in the rooms and in the queues.
  *
  * It plays each day minute by minute: patients arrive, wait for an empty room, and leave.
  * The waits come out of that, they are not random numbers.
+ *
+ * Safe to run again: it adds the days that are missing, and starts today's morning again.
  */
-class HistorySeeder extends Seeder
+class VisitsSeeder extends Seeder
 {
     /** Share of the day's patients who arrive in each hour */
     private const HOURS = [7 => 4, 8 => 10, 9 => 16, 10 => 19, 11 => 15, 12 => 7, 13 => 11, 14 => 9, 15 => 6, 16 => 3];
@@ -30,24 +32,59 @@ class HistorySeeder extends Seeder
 
     public function run(): void
     {
-        if (Ticket::where('day', '<', today())->exists()) {
-            return;
-        }
-
-        mt_srand(2026); // the same history every time
-
         foreach (self::CLINICS as $letter => [$patients, $visit]) {
             $clinic = Clinic::where('letter', $letter)->with('employees')->first();
+            $played = $clinic->tickets()->toBase()->distinct()->pluck('day');
 
             foreach (range(60, 1) as $daysAgo) {
                 $day = CarbonImmutable::today()->subDays($daysAgo);
 
-                if (isset(self::WEEKDAYS[$day->dayOfWeek])) {
-                    $rows = $this->playDay($clinic, $day, (int) round($patients * self::WEEKDAYS[$day->dayOfWeek] * $this->around(1, 0.12)), $visit);
-                    DB::table('tickets')->insert($rows);
+                if (! isset(self::WEEKDAYS[$day->dayOfWeek]) || $played->contains($day->toDateString())) {
+                    continue;
                 }
+
+                mt_srand(crc32($letter.$day->toDateString())); // the same day always plays the same way
+                $today = (int) round($patients * self::WEEKDAYS[$day->dayOfWeek] * $this->around(1, 0.12));
+                DB::table('tickets')->insert($this->playDay($clinic, $day, $today, $visit));
             }
+
+            $this->playThisMorning($clinic, (int) round($patients * self::WEEKDAYS[0]), $visit);
         }
+    }
+
+    /**
+     * Today stops at a quarter past ten in the made-up hospital, and that moment is now.
+     * So there are people in the rooms and in the queues whenever somebody tries the system.
+     */
+    private function playThisMorning(Clinic $clinic, int $patients, int $visit): void
+    {
+        $stop = CarbonImmutable::today()->setTime(10, 15);
+        $untilNow = (int) $stop->diffInSeconds(now());
+        $rows = [];
+
+        mt_srand(3996); // a morning with a long queue, a short one and an empty one
+
+        foreach ($this->playDay($clinic, CarbonImmutable::today(), $patients, $visit) as $row) {
+            if ($row['created_at'] > $stop) {
+                break; // not here yet
+            }
+
+            // Take back what happens later
+            if ($row['called_at'] > $stop) {
+                $row = ['status' => TicketStatus::Waiting->value, 'called_by' => null, 'room' => null, 'called_at' => null, 'last_call_at' => null, 'finished_at' => null] + $row;
+            } elseif ($row['finished_at'] > $stop) {
+                $row = ['status' => TicketStatus::Called->value, 'finished_at' => null] + $row;
+            }
+
+            foreach (['created_at', 'updated_at', 'called_at', 'last_call_at', 'finished_at'] as $time) {
+                $row[$time] = $row[$time]?->addSeconds($untilNow);
+            }
+
+            $rows[] = $row;
+        }
+
+        $clinic->tickets()->today()->delete();
+        DB::table('tickets')->insert($rows);
     }
 
     /**

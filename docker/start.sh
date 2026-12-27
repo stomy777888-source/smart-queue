@@ -3,6 +3,9 @@
 mariadbd --defaults-file=docker/mariadb.cnf &
 until [ -S /tmp/mysql.sock ]; do sleep 0.1; done
 
+# Adds the days since the image was made, and starts today's morning now
+php artisan db:seed --force
+
 php artisan reverb:start &
 php-fpm8.3 --fpm-config docker/php-fpm.conf &
 nginx -c /app/docker/nginx.conf -g 'daemon off;' &
