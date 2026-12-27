@@ -10,15 +10,25 @@ Built with PHP, Laravel 13 and MySQL. The pages work in Arabic, English and Urdu
 
 The design follows the coloured lines painted on hospital floors: every clinic has one colour, from the first page to the patient's number.
 
-> **Work in progress.** The patient's side works now. The rest is on the [roadmap](#roadmap).
+![An employee's desk, the waiting room screen, and the patient's phone when the number is called](docs/call.png)
+
+> **Work in progress.** Everything below works now. The rest is on the [roadmap](#roadmap).
 
 ## What works now
 
-- **Clinics page:** every clinic with its place and how many people are waiting.
-- **Take a number:** one press, and one number per phone in each clinic. Numbers start again from 1 every day.
-- **Ticket page:** the number and the queue in front of it. The patient can also cancel, and everyone behind moves forward.
-- **Three languages:** the pages open in the phone's language, and the patient can change it. Arabic and Urdu read from right to left, English from left to right.
-- **Poster:** an A4 page with the QR code in all three languages, ready to print.
+**Patients**
+- Scan the code and press once to take a number. A phone holds one number in each clinic, and numbers start again from 1 every day.
+- See the queue in front of them, cancel if they leave, and see the room when they are called.
+- Read everything in Arabic, English or Urdu. The pages open in the phone's language, and the patient can change it.
+
+**Employees**
+- Sign in and call the next patient with one button. They can call the same number again, or mark that the patient did not come.
+- See who is waiting and for how long, and stop giving new numbers at the end of the day.
+- Each employee works in one room of one clinic, and cannot touch another clinic.
+
+**The waiting room**
+- A TV page with the newest call in large, and the numbers in every room beside it.
+- An A4 poster with the QR code in all three languages, ready to print.
 
 ## Run it on your computer
 
@@ -31,9 +41,13 @@ composer run setup
 php artisan serve --host=0.0.0.0
 ```
 
-`composer run setup` installs the packages, creates the database and adds four demo clinics.
+`composer run setup` installs the packages, creates the database and adds four demo clinics with their employees.
 
-Open <http://localhost:8000/poster> and scan the code with a phone on the same Wi-Fi.
+| Page | What it is |
+|---|---|
+| <http://localhost:8000/poster> | Scan the code with a phone on the same Wi-Fi |
+| <http://localhost:8000/login> | Employees. On your computer, every demo account has a one-click button |
+| <http://localhost:8000/screen> | The waiting room TV |
 
 ## Two patients, one moment
 
@@ -41,7 +55,11 @@ If two people press at the same moment, both could read "the last number is 7" a
 
 I tested this with eight programs that took 480 numbers at the same time. With the lock, all 480 were given once. Without it, the database refused 345 of them.
 
-The code is in [`Clinic::issueTicket()`](app/Models/Clinic.php).
+The same lock protects the "next" button. In another test, six rooms called 320 patients as fast as they could, while 80 others cancelled. Nobody was called twice, and nobody was skipped. Without the lock, 80 patients were called to more than one room.
+
+A double click is a different problem: it would finish a patient who has just come in. So the button sends the number that was on the page, and the app ignores the click if that number has already changed.
+
+The code is in [`app/Models/Clinic.php`](app/Models/Clinic.php).
 
 ## Adding a language
 
@@ -62,7 +80,7 @@ The tests use their own database, `smart_queue_test`. GitHub Actions runs them a
 ## Roadmap
 
 - [x] Patients take a number and see the queue
-- [ ] Staff page (call the next patient) and the waiting room screen
+- [x] Employees call the next patient, and a screen for the waiting room
 - [ ] Live updates and voice calls in Arabic
 - [ ] Expected waiting time and statistics
 - [ ] An online demo
