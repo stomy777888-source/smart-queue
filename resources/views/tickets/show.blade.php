@@ -3,7 +3,7 @@
 <x-layout :title="__('ui.ticket_title', ['number' => $ticket->label])" @class(['ticket', 'over' => ! $ticket->isWaiting()]) style="--color: {{ $clinic->color }}">
     <header class="ticket-head">
         <a href="{{ route('home') }}">{{ __('ui.all_clinics') }}</a>
-        <span>{{ config('hospital.name') }}</span>
+        <x-languages />
     </header>
 
     <main>
@@ -11,7 +11,7 @@
         <h1 class="number">{{ $ticket->label }}</h1>
 
         @if ($ticket->isWaiting())
-            {{-- The queue as a line: the patient on the right, the clinic's door on the left --}}
+            {{-- The queue as a line: the patient, the people before them, then the clinic's door --}}
             <div class="path" aria-hidden="true">
                 <span class="me">{{ __('ui.you') }}</span>
                 @for ($i = 0; $i < min($ahead, 8); $i++)

@@ -13,9 +13,9 @@ class ClinicFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => 'العيون',
+            'name' => ['ar' => 'العيون', 'en' => 'Eyes', 'ur' => 'آنکھوں کا کلینک'],
             'letter' => fake()->unique()->randomLetter(),
-            'location' => 'الدور الأول',
+            'location' => ['ar' => 'الدور الأول', 'en' => 'Floor 1', 'ur' => 'پہلی منزل'],
             'color' => '#1b62b5',
         ];
     }

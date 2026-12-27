@@ -10,9 +10,9 @@ return new class extends Migration
     {
         Schema::create('clinics', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 60);
+            $table->json('name');                       // {"ar": "العيون", "en": "Eyes"}
             $table->char('letter', 1)->unique();        // the first part of every number: A007
-            $table->string('location', 60)->nullable(); // where the patient should wait
+            $table->json('location')->nullable();       // where the patient should wait
             $table->char('color', 7);                   // the clinic's line on every screen
             $table->boolean('is_open')->default(true);
             $table->timestamps();

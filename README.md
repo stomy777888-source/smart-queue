@@ -4,9 +4,9 @@
 
 A hospital queue without paper. Patients scan a QR code at the entrance, take a number on their phone, and see how many people are ahead of them. There is no app to install, and the system never asks for a name or an ID.
 
-Built with PHP, Laravel 13 and MySQL. The interface is in Arabic (right to left).
+Built with PHP, Laravel 13 and MySQL. The pages work in Arabic, English and Urdu.
 
-![The clinics page, a patient's number, and the poster for the entrance](docs/patient-pages.png)
+![The clinics page in Arabic, a patient's number in English, the clinics page in Urdu, and the poster for the entrance](docs/patient-pages.png)
 
 The design follows the coloured lines painted on hospital floors: every clinic has one colour, from the first page to the patient's number.
 
@@ -17,7 +17,8 @@ The design follows the coloured lines painted on hospital floors: every clinic h
 - **Clinics page:** every clinic with its place and how many people are waiting.
 - **Take a number:** one press, and one number per phone in each clinic. Numbers start again from 1 every day.
 - **Ticket page:** the number and the queue in front of it. The patient can also cancel, and everyone behind moves forward.
-- **Poster:** an A4 page with the QR code, ready to print.
+- **Three languages:** the pages open in the phone's language, and the patient can change it. Arabic and Urdu read from right to left, English from left to right.
+- **Poster:** an A4 page with the QR code in all three languages, ready to print.
 
 ## Run it on your computer
 
@@ -42,6 +43,14 @@ I tested this with eight programs that took 480 numbers at the same time. With t
 
 The code is in [`Clinic::issueTicket()`](app/Models/Clinic.php).
 
+## Adding a language
+
+1. Write it in [`config/hospital.php`](config/hospital.php).
+2. Copy `lang/ar/ui.php` and `lang/ar.json`, and translate them.
+3. Add the clinic names. They are saved in one column, such as `{"ar": "العيون", "en": "Eyes"}`, so the tables do not change.
+
+A test fails if a language is missing any text.
+
 ## Tests
 
 ```bash
@@ -56,7 +65,7 @@ The tests use their own database, `smart_queue_test`. GitHub Actions runs them a
 - [ ] Staff page (call the next patient) and the waiting room screen
 - [ ] Live updates and voice calls in Arabic
 - [ ] Expected waiting time and statistics
-- [ ] English version and an online demo
+- [ ] An online demo
 
 ---
 

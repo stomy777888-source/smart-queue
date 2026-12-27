@@ -1,7 +1,11 @@
 <?php
 
-// Every text the patient sees. trans_choice() picks the right Arabic plural for a count.
+// Every text the patient sees. Each language has its own copy of this file.
+// The parts between "|" are plurals: trans_choice() picks the right one for the count.
 return [
+
+    'direction' => 'rtl',
+    'hospital' => 'مستشفى تجريبي',
 
     // Clinics page
     'choose_clinic' => 'اختر العيادة وخذ رقمك',
@@ -26,7 +30,7 @@ return [
 
     // Poster
     'poster_title' => 'خذ رقمك من جوالك',
-    'poster_steps' => ['امسح الرمز بكاميرا الجوال', 'اختر العيادة', 'اجلس وتابع دورك من جوالك'],
+    'poster_text' => 'امسح الرمز واختر العيادة',
     'print' => 'طباعة',
     'same_wifi' => 'للتجربة: وصّل الجوال بنفس شبكة الواي فاي، ثم امسح الرمز.',
 

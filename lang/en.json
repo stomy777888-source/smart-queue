@@ -1,0 +1,8 @@
+{
+    "Not Found": "Page not found",
+    "Forbidden": "You cannot open this page",
+    "Page Expired": "This page is too old, open it again",
+    "Too Many Requests": "Too many requests, wait a minute and try again",
+    "Server Error": "Something went wrong on our side, try again soon",
+    "Service Unavailable": "The site is under maintenance, come back soon"
+}

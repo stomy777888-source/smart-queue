@@ -9,6 +9,12 @@
   font-weight: 300 700;
   font-display: swap;
 }
+@font-face { /* Urdu readers expect this style. Phones download it only when a page has Urdu. */
+  font-family: "Noto Nastaliq Urdu";
+  src: url("../fonts/NotoNastaliqUrdu.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
 
 :root {
   --ink: #16222e;
@@ -26,8 +32,12 @@ body {
   font: 400 1rem/1.6 "Readex Pro", Tahoma, sans-serif;
 }
 
-h1, p, ul, ol { margin: 0; padding: 0; }
-ul, ol { list-style: none; }
+/* Urdu letters climb and fall, so its lines need more space. Numbers such as A007 stay as they are. */
+:lang(ur) { font-family: "Noto Nastaliq Urdu", "Readex Pro", serif; }
+:lang(ur):not(.number, .languages a) { line-height: 1.95 !important; }
+
+h1, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
@@ -41,6 +51,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 @media (max-width: 22.5rem) { /* the smallest phones */
   .home { --step: min(10px, 60px / var(--lines)); }
+  .home .take { white-space: normal; text-align: center; }
 }
 
 .home-head, .home main { max-width: 34rem; margin-inline: auto; }
@@ -50,8 +61,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding-block: 2.75rem 2rem;
   padding-inline: calc(var(--lines) * var(--step) + 2.75rem) 1.25rem;
 }
-.home-head p:first-of-type { color: var(--muted); }
-.home-head h1 { font-size: 1.9rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; color: var(--muted); }
+.home-head h1 { font-size: clamp(1.6rem, 7.2vw, 1.9rem); font-weight: 600; line-height: 1.35; text-wrap: balance; }
 
 /* Lines sit next to each other on the right. The first clinic's line is the innermost,
    so it can turn into its row without crossing the others. */
@@ -108,11 +119,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--color);
   color: #fff;
   font-weight: 500;
+  white-space: nowrap;
 }
 .clinic:hover .take { box-shadow: inset 0 0 0 99px rgb(0 0 0 / .14); }
 .mine { color: var(--color); text-align: center; line-height: 1.3; }
 .mine b { display: block; font-size: 1.6rem; font-weight: 700; }
 .clinic:disabled { cursor: default; opacity: .55; }
+
+/* ---------- Choosing the language ---------- */
+
+.languages { display: flex; gap: 1.1rem; }
+.languages a { color: inherit; font-family: "Readex Pro", Tahoma, sans-serif; text-underline-offset: 4px; }
 
 .notice {
   margin-block-start: 1rem;
@@ -148,7 +165,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   text-align: center;
 }
 .where strong { display: block; font-size: 1.5rem; font-weight: 600; }
-.number { font-size: clamp(6rem, 31vw, 11rem); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
+.number { font-family: "Readex Pro", Tahoma, sans-serif; font-size: clamp(6rem, 31vw, 11rem); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
 
 /* The queue: you, the people before you, then the door */
 .path { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; margin-block: 1.75rem 1.5rem; }
@@ -190,7 +207,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 210mm;
   height: 297mm;
   margin: 0 auto 2rem;
-  padding-block-start: 24mm;
+  padding-block-start: 14mm;
   padding-inline: 60mm 18mm;
   background: #fff;
 }
@@ -204,14 +221,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-block-end-width: var(--thick);
   border-end-start-radius: calc(10mm + var(--line) * var(--step) * .6);
 }
-.hospital { font-size: 16pt; color: var(--muted); }
-.sheet h1 { font-size: 44pt; font-weight: 700; line-height: 1.25; text-wrap: balance; }
-.qr { width: 112mm; margin-top: 9mm; }
+.sheet section { margin-top: 6mm; text-align: right; }
+.sheet h2 { margin: 0; font-size: 17pt; font-weight: 600; line-height: 1.4; }
+.sheet section p { font-size: 13pt; color: var(--muted); }
+.sheet section:first-of-type h2 { font-size: 44pt; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.sheet section:first-of-type p { font-size: 16pt; }
+.qr { width: 100mm; margin-top: 7mm; }
 .qr svg { display: block; width: 100%; height: auto; }
-.url { width: 112mm; margin-top: 3mm; font-size: 13pt; color: var(--muted); text-align: center; }
-.sheet ol { margin-top: 7mm; counter-reset: step; font-size: 17pt; font-weight: 500; line-height: 1.75; }
-.sheet li { counter-increment: step; }
-.sheet li::before { content: counter(step); display: inline-block; width: 1.3em; font-weight: 700; }
+.url { width: 100mm; margin-top: 2mm; font-size: 12pt; color: var(--muted); text-align: center; }
 
 @page { size: A4; margin: 0; }
 @media print {

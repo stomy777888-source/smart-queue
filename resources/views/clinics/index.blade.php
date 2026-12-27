@@ -5,7 +5,10 @@
             <i class="line" style="--line: {{ $line }}; --color: {{ $clinic->color }}"></i>
         @endforeach
 
-        <p>{{ config('hospital.name') }}</p>
+        <div class="top">
+            <span>{{ __('ui.hospital') }}</span>
+            <x-languages />
+        </div>
         <h1>{{ __('ui.choose_clinic') }}</h1>
 
         @if (session('notice'))

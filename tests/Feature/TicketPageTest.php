@@ -15,7 +15,7 @@ class TicketPageTest extends TestCase
 
     public function test_it_shows_the_number_and_how_many_are_ahead(): void
     {
-        $clinic = Clinic::factory()->create(['letter' => 'A', 'name' => 'العيون']);
+        $clinic = Clinic::factory()->create(['letter' => 'A', 'name' => ['ar' => 'العيون']]);
         $clinic->issueTicket();
         $clinic->issueTicket();
         $clinic->issueTicket();
@@ -93,9 +93,9 @@ class TicketPageTest extends TestCase
 
     public function test_the_first_page_shows_clinics_waiting_counts_and_this_phones_number(): void
     {
-        $eyes = Clinic::factory()->create(['letter' => 'A', 'name' => 'العيون']);
-        $dental = Clinic::factory()->create(['letter' => 'B', 'name' => 'الأسنان']);
-        Clinic::factory()->closed()->create(['letter' => 'C', 'name' => 'العظام']);
+        $eyes = Clinic::factory()->create(['letter' => 'A', 'name' => ['ar' => 'العيون']]);
+        $dental = Clinic::factory()->create(['letter' => 'B', 'name' => ['ar' => 'الأسنان']]);
+        Clinic::factory()->closed()->create(['letter' => 'C', 'name' => ['ar' => 'العظام']]);
         $dental->issueTicket();
         $dental->issueTicket();
 

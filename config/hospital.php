@@ -2,7 +2,12 @@
 
 return [
 
-    // The name patients see on every page
-    'name' => env('HOSPITAL_NAME', 'مستشفى تجريبي'),
+    // The languages patients can choose, each written in its own way.
+    // To add one: write it here, then add its texts in lang/<code>/ui.php
+    'languages' => [
+        'ar' => 'العربية',
+        'en' => 'English',
+        'ur' => 'اردو',
+    ],
 
 ];
